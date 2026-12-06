@@ -146,22 +146,67 @@
 }
 
 .category-index-item {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem 0.75rem;
-  padding: 0.9rem 0;
+  padding: 0.9rem 2.25rem 0.9rem 0.75rem;
+  margin: 0 -0.75rem;
   border-bottom: 1px solid var(--color-border);
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+
+  /* A chevron on the right marks the whole row as a link. */
+  &::after {
+    content: "\203A";
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--color-text-muted);
+    transition: color 0.15s ease, transform 0.15s ease;
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-within {
+    background: var(--color-bg-raised);
+  }
+
+  &:hover::after,
+  &:focus-within::after {
+    color: var(--color-accent);
+    transform: translate(3px, -50%);
+  }
+
+  /* Links inside the row (e.g. the dissertation's title) stay clickable
+     above the stretched category link. */
+  .category-subs a {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 .category-index-link {
   font-family: var(--font-serif);
   font-size: 1.25rem;
-  color: var(--color-text);
+  color: var(--color-accent);
 
-  &:hover {
-    color: var(--color-accent);
+  /* Stretch the link over the whole row so the row is one click target. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
+}
+
+.category-index-item:hover .category-index-link,
+.category-index-link:focus {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .category-count {
