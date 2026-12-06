@@ -1,8 +1,10 @@
 {% comment %}
   The category index: every top-level category as a link to its own
   /categories/<slug>/ page, where its subcategories and posts live. The
-  homepage is the archive's main category index; its featured dissertation and
-  tutoring section are placed separately from the main notes list.
+  homepage is the archive's main category index; with homepage=true its
+  featured dissertation and tutoring section are placed separately from the
+  main notes list. The homepage's stats, intro and illustration live in
+  index.html itself.
 
   site.data.category_index is assembled by _plugins/category_pages.rb from
   site.posts — it's already sorted by display name, and carries the post count
@@ -12,20 +14,10 @@
 {% if categories == nil or categories.size == 0 %}
 <p>No categories yet.</p>
 {% else %}
-{% if include.show_intro %}
-<div class="archive-stats">
-  <p class="category-total">Notes: {{ site.data.archive_stats.notes_pdf_count }} PDFs · {{ site.data.archive_stats.notes_page_count_display }} pages</p>
-  <p class="category-total">Tutoring: {{ site.data.archive_stats.tutoring_pdf_count }} PDFs · {{ site.data.archive_stats.tutoring_page_count_display }} pages</p>
-</div>
-{% else %}
+{% unless include.homepage %}
 <p class="category-total">{{ site.data.archive_stats.pdf_count }} PDFs · {{ site.data.archive_stats.page_count_display }} pages in the archive.</p>
-{% endif %}
-{% if include.show_intro %}{% include archive-intro.html %}{% endif %}
-{% if include.show_intro %}
-<figure class="archive-illustration">
-  <img src="{{ "/assets/images/022.jpg" | relative_url }}" alt="Hand-drawn illustration of a cyclic universe surrounded by notes on quantum field theory, string theory, conformal field theory, matrix models, and supergravity.">
-  <figcaption>Illustration: Dijkgraaf, R.</figcaption>
-</figure>
+{% endunless %}
+{% if include.homepage %}
 {% assign dissertation_category = categories | where: "slug", "dissertation" | first %}
 {% if dissertation_category %}
 <ul class="category-index category-index-featured">
@@ -42,8 +34,8 @@
 <ul class="category-index">
   {% for category in categories %}
   {% assign show_category = true %}
-  {% if include.show_intro and category.slug == "dissertation" %}{% assign show_category = false %}{% endif %}
-  {% if include.show_intro and category.slug == "tutoring" %}{% assign show_category = false %}{% endif %}
+  {% if include.homepage and category.slug == "dissertation" %}{% assign show_category = false %}{% endif %}
+  {% if include.homepage and category.slug == "tutoring" %}{% assign show_category = false %}{% endif %}
   {% if show_category %}
   <li class="category-index-item">
     <a class="category-index-link" href="{{ category.url | relative_url }}">{{ category.name }}</a>
@@ -58,7 +50,7 @@
   {% endif %}
   {% endfor %}
 </ul>
-{% if include.show_intro %}
+{% if include.homepage %}
 {% assign tutoring_category = categories | where: "slug", "tutoring" | first %}
 {% if tutoring_category %}
 <hr class="archive-divider archive-divider-tutoring">

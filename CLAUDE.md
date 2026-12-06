@@ -81,10 +81,13 @@ build) — see the architecture note below for why.
   and treats any dash as a separator. Shared helpers are in `script/categories.rb`
   (stdlib-only, `require_relative`'d by both scripts).
 - **The homepage (`/`) is the category index, not a post feed.** `index.html`
-  renders `{% include category-list.html show_intro=true %}`, which adds the
-  archive totals, the intro (`_includes/archive-intro.html`), an
-  illustration, and pulls the `dissertation` category out to the top and
-  `tutoring` out to the bottom. `/categories/` (`categories.html`) is only a
+  is a two-column layout (`wide: true`): left has the archive totals, a
+  "Latest notes" block (`site.posts.first` rendered like its own page via
+  `_includes/post-meta.html post=` and `_includes/pdf-viewer.html post=`),
+  then `{% include category-list.html homepage=true %}`, which pulls the
+  `dissertation` category out to the top and `tutoring` out to the bottom.
+  Right is a sticky column with the intro (`_includes/archive-intro.html`)
+  and illustration; it collapses to one column below 64rem. `/categories/` (`categories.html`) is only a
   redirect to `/`. Nav is Home / Tags (no About page). Single dark theme,
   palette in `_sass/_base.scss`.
   The old reverse-chronological post feed (`_layouts/home.html`, paginated

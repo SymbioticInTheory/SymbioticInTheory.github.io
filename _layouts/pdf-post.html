@@ -6,11 +6,5 @@ layout: default
   <div class="post-content">
     {{ content }}
   </div>
-  <div class="pdf-viewer">
-    <iframe
-      src="{{ "/assets/pdfjs/web/viewer.html" | relative_url }}?file={{ page.pdf | relative_url }}"
-      title="Scanned PDF: {{ page.title }}"
-      loading="lazy">
-    </iframe>
-  </div>
+  {% include pdf-viewer.html %}
 </article>

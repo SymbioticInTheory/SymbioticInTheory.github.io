@@ -1,0 +1,12 @@
+{% comment %}
+  The PDF.js iframe shared by the `pdf-post` layout and the homepage's
+  "Latest notes". Pass `post=`; defaults to the current page.
+{% endcomment %}
+{% if include.post %}{% assign viewer_post = include.post %}{% else %}{% assign viewer_post = page %}{% endif %}
+<div class="pdf-viewer">
+  <iframe
+    src="{{ "/assets/pdfjs/web/viewer.html" | relative_url }}?file={{ viewer_post.pdf | relative_url }}"
+    title="Scanned PDF: {{ viewer_post.title }}"
+    loading="lazy">
+  </iframe>
+</div>
