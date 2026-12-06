@@ -1,5 +1,48 @@
 ---
-layout: page
+layout: default
 title: My Journey to The Stars
+wide: true
 ---
-{% include category-list.html show_intro=true %}
+{% comment %}
+  Homepage: a two-column layout on wide screens. The left column holds the
+  title, archive totals, the newest post ("Latest notes", rendered as on its
+  own page) and the category index; the right column holds the intro and
+  illustration and stays in view (sticky) while the list scrolls. Below
+  64rem it collapses to one column: title, intro, latest, categories.
+  "Latest" is site.posts.first, i.e. the post with the newest `date:`.
+{% endcomment %}
+<div class="home-layout">
+  <header class="home-head">
+    <h1>{{ page.title }}</h1>
+    <div class="archive-stats">
+      <p class="category-total">Notes: {{ site.data.archive_stats.notes_pdf_count }} PDFs · {{ site.data.archive_stats.notes_page_count_display }} pages</p>
+      <p class="category-total">Tutoring: {{ site.data.archive_stats.tutoring_pdf_count }} PDFs · {{ site.data.archive_stats.tutoring_page_count_display }} pages</p>
+    </div>
+  </header>
+
+  <aside class="home-aside">
+    {% include archive-intro.html %}
+    <figure class="archive-illustration">
+      <img src="{{ "/assets/images/022.jpg" | relative_url }}" alt="Hand-drawn illustration of a cyclic universe surrounded by notes on quantum field theory, string theory, conformal field theory, matrix models, and supergravity.">
+      <figcaption>Illustration: Dijkgraaf, R.</figcaption>
+    </figure>
+  </aside>
+
+  <div class="home-main">
+    {% assign latest = site.posts | first %}
+    {% if latest %}
+    <section class="latest-notes" aria-labelledby="latest-notes-heading">
+      <h2 class="section-label" id="latest-notes-heading">Latest notes</h2>
+      <article class="post pdf-post">
+        {% include post-meta.html post=latest %}
+        <div class="post-content">
+          {{ latest.content }}
+        </div>
+        {% if latest.pdf %}{% include pdf-viewer.html post=latest %}{% endif %}
+      </article>
+    </section>
+    <hr class="archive-divider">
+    {% endif %}
+    {% include category-list.html homepage=true %}
+  </div>
+</div>

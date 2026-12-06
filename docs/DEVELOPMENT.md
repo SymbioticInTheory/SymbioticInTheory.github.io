@@ -593,27 +593,36 @@ across all three.
 
 ## Homepage & navigation
 
-The site's front page (`/`) is the **category index**, rendered by
-`index.html` → `{% include category-list.html show_intro=true %}`. With
-`show_intro=true` the include lays the page out as an archive:
+The site's front page (`/`) is the **category index**, laid out by
+`index.html` itself (front matter `wide: true`, which widens the page via a
+`page-wide` body class). On screens 64rem and wider it's two columns:
 
-1. **Totals** — PDF and page counts, split into *Notes* and *Tutoring*.
-   These come from `site.data.archive_stats`, which
+**Left column**
+1. **Title and totals** — PDF and page counts, split into *Notes* and
+   *Tutoring*. These come from `site.data.archive_stats`, which
    `_plugins/category_pages.rb` computes by summing each post's `pages:`
    front matter (see "Adding a new post" — `new_post.rb` fills it in via
    `pdfinfo`). The tutoring split is by top-level category `tutoring`.
-2. **Introduction** — the prose in `_includes/archive-intro.html`; edit that
-   file to change it.
-3. **Illustration** — `assets/images/022.jpg`.
-4. **Featured dissertation** — the `dissertation` category, pulled out of
-   the main list and shown first, linking straight to its one post.
-5. **Main category list** — every other top-level category. A category with
-   a single post and no subcategories shows that post's title in place of a
-   subcategory list.
-6. **Tutoring** — the `tutoring` category, pulled out and shown last between
-   dividers. Its category page also shows the tutoring-only totals.
+2. **Latest notes** — `site.posts.first` (the post with the newest `date:`),
+   rendered as on its own page: the shared `_includes/post-meta.html` header
+   (passed `post=`, so the title becomes a linked h2), its description, and
+   the PDF.js viewer from `_includes/pdf-viewer.html`. To change which post
+   shows, change dates; if two posts share the newest date, Jekyll breaks the
+   tie by file path (the alphabetically later file wins).
+3. `{% include category-list.html homepage=true %}`, which renders:
+   **featured dissertation** (the `dissertation` category, pulled out and
+   shown first), the **main category list** (a category with a single post
+   and no subcategories shows that post's title), and **tutoring** (pulled
+   out and shown last between dividers).
 
-Without `show_intro` the include renders just the plain list with a single
+**Right column** (`.home-aside`) — the intro prose in
+`_includes/archive-intro.html` and the illustration
+(`assets/images/022.jpg`). It's `position: sticky`, so it stays in view
+while the list scrolls; being taller than most screens, it scrolls inside
+itself. Below 64rem the page collapses to one column: title, intro, latest,
+categories. Styles are at the end of `_sass/_home.scss`.
+
+Without `homepage=true` the include renders just the plain list with a single
 archive-wide total. Nothing currently uses that mode.
 
 `/categories/` is no longer a page of its own: `categories.html` is a bare

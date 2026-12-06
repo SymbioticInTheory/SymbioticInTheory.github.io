@@ -4,21 +4,25 @@
   name comes from site.data.category_names (built by
   _plugins/category_pages.rb) and the link points at that category's own
   browse page — the subcategory link deep-links to its section there.
+
+  Pass `post=` to render another post's header (the homepage's "Latest notes"
+  does): the title then becomes an h2 linking to that post.
 {% endcomment %}
-{% assign cat_slug = page.categories[0] %}
+{% if include.post %}{% assign meta_post = include.post %}{% else %}{% assign meta_post = page %}{% endif %}
+{% assign cat_slug = meta_post.categories[0] %}
 {% assign cat_name = site.data.category_names[cat_slug] | default: cat_slug %}
-{% assign sub_slug = page.categories[1] %}
+{% assign sub_slug = meta_post.categories[1] %}
 {% assign sub_key = cat_slug | append: "/" | append: sub_slug %}
 {% assign sub_name = site.data.category_names[sub_key] | default: sub_slug %}
 <header class="post-header">
-  <h1>{{ page.title }}</h1>
+  {% if include.post %}<h2><a href="{{ meta_post.url | relative_url }}">{{ meta_post.title }}</a></h2>{% else %}<h1>{{ meta_post.title }}</h1>{% endif %}
   <p class="post-meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    <time datetime="{{ meta_post.date | date_to_xmlschema }}">{{ meta_post.date | date: "%B %-d, %Y" }}</time>
     {% if cat_slug %} &middot; <span class="post-category"><a href="{{ "/categories/" | append: cat_slug | append: "/" | relative_url }}">{{ cat_name }}</a>{% if sub_slug %} / <a href="{{ "/categories/" | append: cat_slug | append: "/#" | append: sub_slug | relative_url }}">{{ sub_name }}</a>{% endif %}</span>{% endif %}
   </p>
-  {% if page.tags.size > 0 %}
+  {% if meta_post.tags.size > 0 %}
   <p class="post-tags">
-    {% for tag in page.tags %}<a class="tag" href="{{ "/tags/" | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
+    {% for tag in meta_post.tags %}<a class="tag" href="{{ "/tags/" | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
   </p>
   {% endif %}
 </header>
