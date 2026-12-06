@@ -603,24 +603,25 @@ The site's front page (`/`) is the **category index**, laid out by
    `_plugins/category_pages.rb` computes by summing each post's `pages:`
    front matter (see "Adding a new post" — `new_post.rb` fills it in via
    `pdfinfo`). The tutoring split is by top-level category `tutoring`.
-2. **Latest notes** — `site.posts.first` (the post with the newest `date:`),
-   rendered as on its own page: the shared `_includes/post-meta.html` header
-   (passed `post=`, so the title becomes a linked h2), its description, and
-   the PDF.js viewer from `_includes/pdf-viewer.html`. To change which post
-   shows, change dates; if two posts share the newest date, Jekyll breaks the
-   tie by file path (the alphabetically later file wins).
+2. **Introduction and illustration** — the prose in
+   `_includes/archive-intro.html` and `assets/images/022.jpg`.
 3. `{% include category-list.html homepage=true %}`, which renders:
    **featured dissertation** (the `dissertation` category, pulled out and
    shown first), the **main category list** (a category with a single post
    and no subcategories shows that post's title), and **tutoring** (pulled
    out and shown last between dividers).
 
-**Right column** (`.home-aside`) — the intro prose in
-`_includes/archive-intro.html` and the illustration
-(`assets/images/022.jpg`). It's `position: sticky`, so it stays in view
-while the list scrolls; being taller than most screens, it scrolls inside
-itself. Below 64rem the page collapses to one column: title, intro, latest,
-categories. Styles are at the end of `_sass/_home.scss`.
+**Right column** (`.home-aside`) — **Latest notes**: `site.posts.first`
+(the post with the newest `date:`), rendered as on its own page: the shared
+`_includes/post-meta.html` header (passed `post=`, so the title becomes a
+linked h2), its description, and the PDF.js viewer from
+`_includes/pdf-viewer.html`. To change which post shows, change dates; if two
+posts share the newest date, Jekyll breaks the tie by file path (the
+alphabetically later file wins). The column is `position: sticky` and sized
+to the window, with the viewer filling the height left under the header, so
+it stays fully in view while the page scrolls. Below 64rem the page
+collapses to one column: title, intro, latest, categories. Styles are at the
+end of `_sass/_home.scss`.
 
 Without `homepage=true` the include renders just the plain list with a single
 archive-wide total. Nothing currently uses that mode.
