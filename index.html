@@ -10,7 +10,8 @@ wide: true
   on its own page) and stays in view (sticky) while the list scrolls. Below
   64rem it collapses to one column: title, intro, latest, categories.
   The right column shows the master's dissertation: the first post in the
-  `dissertation` category (not the newest post overall).
+  `dissertation` category (not the newest post overall), with its title,
+  date and category but no tags or description, then the PDF viewer.
 {% endcomment %}
 <div class="home-layout">
   <header class="home-head">
@@ -35,13 +36,9 @@ wide: true
 
   {% assign latest = site.categories.dissertation | first %}
   {% if latest %}
-  <aside class="home-aside latest-notes" aria-labelledby="latest-notes-heading">
-    <h2 class="section-label" id="latest-notes-heading">Latest notes</h2>
+  <aside class="home-aside latest-notes" aria-label="Master's dissertation">
     <article class="post pdf-post">
-      {% include post-meta.html post=latest %}
-      <div class="post-content">
-        {{ latest.content }}
-      </div>
+      {% include post-meta.html post=latest hide_tags=true %}
       {% if latest.pdf %}{% include pdf-viewer.html post=latest %}{% endif %}
     </article>
   </aside>
