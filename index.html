@@ -9,7 +9,8 @@ wide: true
   index; the right column holds "Latest notes" (the newest post, rendered as
   on its own page) and stays in view (sticky) while the list scrolls. Below
   64rem it collapses to one column: title, intro, latest, categories.
-  "Latest" is site.posts.first, i.e. the post with the newest `date:`.
+  The right column shows the master's dissertation: the first post in the
+  `dissertation` category (not the newest post overall).
 {% endcomment %}
 <div class="home-layout">
   <header class="home-head">
@@ -22,13 +23,17 @@ wide: true
 
   <div class="home-intro">
     {% include archive-intro.html %}
+    {% comment %} Illustration hidden for now (Dec 2026): the dissertation in
+    the right column contains it. Remove this comment wrapper to restore. {% endcomment %}
+    {% comment %}
     <figure class="archive-illustration">
       <img src="{{ "/assets/images/022.jpg" | relative_url }}" alt="Hand-drawn illustration of a cyclic universe surrounded by notes on quantum field theory, string theory, conformal field theory, matrix models, and supergravity.">
       <figcaption>Illustration: Dijkgraaf, R.</figcaption>
     </figure>
+    {% endcomment %}
   </div>
 
-  {% assign latest = site.posts | first %}
+  {% assign latest = site.categories.dissertation | first %}
   {% if latest %}
   <aside class="home-aside latest-notes" aria-labelledby="latest-notes-heading">
     <h2 class="section-label" id="latest-notes-heading">Latest notes</h2>
