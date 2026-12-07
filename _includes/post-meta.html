@@ -6,7 +6,8 @@
   browse page — the subcategory link deep-links to its section there.
 
   Pass `post=` to render another post's header (the homepage's "Latest notes"
-  does): the title then becomes an h2 linking to that post.
+  does): the title then becomes an h2 linking to that post. Pass
+  `hide_tags=true` to leave out the tag list.
 {% endcomment %}
 {% if include.post %}{% assign meta_post = include.post %}{% else %}{% assign meta_post = page %}{% endif %}
 {% assign cat_slug = meta_post.categories[0] %}
@@ -20,7 +21,7 @@
     <time datetime="{{ meta_post.date | date_to_xmlschema }}">{{ meta_post.date | date: "%B %-d, %Y" }}</time>
     {% if cat_slug %} &middot; <span class="post-category"><a href="{{ "/categories/" | append: cat_slug | append: "/" | relative_url }}">{{ cat_name }}</a>{% if sub_slug %} / <a href="{{ "/categories/" | append: cat_slug | append: "/#" | append: sub_slug | relative_url }}">{{ sub_name }}</a>{% endif %}</span>{% endif %}
   </p>
-  {% if meta_post.tags.size > 0 %}
+  {% if meta_post.tags.size > 0 and include.hide_tags != true %}
   <p class="post-tags">
     {% for tag in meta_post.tags %}<a class="tag" href="{{ "/tags/" | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}
   </p>

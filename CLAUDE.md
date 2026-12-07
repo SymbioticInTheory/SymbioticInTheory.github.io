@@ -85,7 +85,7 @@ build) — see the architecture note below for why.
   intro (`_includes/archive-intro.html`) and illustration (currently hidden), then
   `{% include category-list.html homepage=true %}`, which pulls the
   `dissertation` category out to the top and `tutoring` out to the bottom.
-  Right is a sticky, window-height "Latest notes" column (the dissertation post, via
+  Right is a sticky, window-height column showing the dissertation (no heading, tags or description; via
   `site.categories.dissertation | first`, rendered like its own page via `_includes/post-meta.html post=` and
   `_includes/pdf-viewer.html post=`); it collapses to one column below 64rem. `/categories/` (`categories.html`) is only a
   redirect to `/`. Nav is Home / Tags (no About page). Single dark theme,

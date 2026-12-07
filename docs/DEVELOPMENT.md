@@ -611,10 +611,10 @@ The site's front page (`/`) is the **category index**, laid out by
    and no subcategories shows that post's title), and **tutoring** (pulled
    out and shown last between dividers).
 
-**Right column** (`.home-aside`) — **Latest notes**: the master's
-dissertation (`site.categories.dissertation | first`), rendered as on its own page: the shared
-`_includes/post-meta.html` header (passed `post=`, so the title becomes a
-linked h2), its description, and the PDF.js viewer from
+**Right column** (`.home-aside`, no heading): the master's
+dissertation (`site.categories.dissertation | first`): the shared
+`_includes/post-meta.html` header (passed `post=` so the title becomes a
+linked h2, and `hide_tags=true`), no description, and the PDF.js viewer from
 `_includes/pdf-viewer.html`. To show a different post, change the `assign latest`
 line in `index.html` (it used to be `site.posts | first`, the newest post). The column is `position: sticky` and sized
 to the window, with the viewer filling the height left under the header, so
