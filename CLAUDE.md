@@ -82,11 +82,11 @@ build) — see the architecture note below for why.
   (stdlib-only, `require_relative`'d by both scripts).
 - **The homepage (`/`) is the category index, not a post feed.** `index.html`
   is a two-column layout (`wide: true`): left has the archive totals, the
-  intro (`_includes/archive-intro.html`) and illustration, then
+  intro (`_includes/archive-intro.html`) and illustration (currently hidden), then
   `{% include category-list.html homepage=true %}`, which pulls the
   `dissertation` category out to the top and `tutoring` out to the bottom.
-  Right is a sticky, window-height "Latest notes" column (`site.posts.first`
-  rendered like its own page via `_includes/post-meta.html post=` and
+  Right is a sticky, window-height "Latest notes" column (the dissertation post, via
+  `site.categories.dissertation | first`, rendered like its own page via `_includes/post-meta.html post=` and
   `_includes/pdf-viewer.html post=`); it collapses to one column below 64rem. `/categories/` (`categories.html`) is only a
   redirect to `/`. Nav is Home / Tags (no About page). Single dark theme,
   palette in `_sass/_base.scss`.
