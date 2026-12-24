@@ -611,15 +611,15 @@ The site's front page (`/`) is the **category index**, laid out by
    and no subcategories shows that post's title), and **tutoring** (pulled
    out and shown last between dividers).
 
-**Right column** (`.home-aside`, no heading): the master's
-dissertation (`site.categories.dissertation | first`): the shared
+**Right column** (`.home-aside`, no heading): one featured note, the
+post with `featured: true` in its front matter: the shared
 `_includes/post-meta.html` header (passed `post=` so the title becomes a
 linked h2, and `hide_tags=true`), no description, and the PDF.js viewer from
-`_includes/pdf-viewer.html`. To show a different post, change the `assign latest`
-line in `index.html` (it used to be `site.posts | first`, the newest post). The column is `position: sticky` and sized
+`_includes/pdf-viewer.html`. To show a different post, move the `featured: true`
+line to that post (only one should have it). The column is `position: sticky` and sized
 to the window, with the viewer filling the height left under the header, so
 it stays fully in view while the page scrolls. Below 64rem the page
-collapses to one column: title, intro, latest, categories. Styles are at the
+collapses to one column: title, intro, featured note, categories. Styles are at the
 end of `_sass/_home.scss`.
 
 Without `homepage=true` the include renders just the plain list with a single
@@ -629,7 +629,15 @@ archive-wide total. Nothing currently uses that mode.
 redirect to `/`, kept so old links still land somewhere. Category pages'
 "All categories" breadcrumb points at `/`.
 
-The nav bar is just **Home / Tags**. (There used to be an About page and a
+**Search** (`/search/`, `search.html`) runs entirely in the browser.
+`search.json` is a Liquid template that lists every post's title, category
+names, tags and description at build time, so new posts are included
+automatically; `assets/js/search.js` fetches it and ranks matches (title
+first, then category and tags, then description). The search box in the
+header submits to `/search/?q=...`. Text inside the scanned PDFs is not
+searched.
+
+The nav bar is **Home / Tags**, plus the search box. (There used to be an About page and a
 Categories link; both are gone. The site title in the header comes from
 `title:` in `_config.yml`.)
 

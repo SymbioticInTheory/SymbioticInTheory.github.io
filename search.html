@@ -1,0 +1,13 @@
+---
+layout: page
+title: Search
+permalink: /search/
+search_page: true
+---
+<form class="search-form" action="{{ "/search/" | relative_url }}" method="get" role="search">
+  <input type="search" id="search-input" name="q" placeholder="Search titles, topics, tags and descriptions" aria-label="Search notes" autocomplete="off" autofocus>
+</form>
+<p id="search-status" class="search-status" role="status"></p>
+<ul id="search-results" class="search-results"></ul>
+<noscript><p>Search needs JavaScript. You can still browse by <a href="{{ "/" | relative_url }}">category</a> or <a href="{{ "/tags/" | relative_url }}">tag</a>.</p></noscript>
+<script src="{{ "/assets/js/search.js" | relative_url }}?v={{ site.time | date: "%s" }}" data-index="{{ "/search.json" | relative_url }}?v={{ site.time | date: "%s" }}"></script>
