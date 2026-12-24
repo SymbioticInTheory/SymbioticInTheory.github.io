@@ -1,0 +1,7 @@
+---
+layout: null
+sitemap: false
+---
+[
+{% for post in site.posts %}{% assign cat_slug = post.categories[0] %}{% assign sub_slug = post.categories[1] %}{% assign sub_key = cat_slug | append: "/" | append: sub_slug %}{% assign category = site.data.category_names[cat_slug] | default: cat_slug %}{% if sub_slug %}{% assign sub_name = site.data.category_names[sub_key] | default: sub_slug %}{% assign category = category | append: " / " | append: sub_name %}{% endif %}{"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"date":{{ post.date | date: "%B %-d, %Y" | jsonify }},"category":{{ category | jsonify }},"tags":{{ post.tags | jsonify }},"text":{{ post.content | markdownify | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}]

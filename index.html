@@ -6,12 +6,12 @@ wide: true
 {% comment %}
   Homepage: a two-column layout on wide screens. The left column holds the
   title, archive totals, the intro and illustration, then the category
-  index; the right column holds "Latest notes" (the newest post, rendered as
-  on its own page) and stays in view (sticky) while the list scrolls. Below
-  64rem it collapses to one column: title, intro, latest, categories.
-  The right column shows the master's dissertation: the first post in the
-  `dissertation` category (not the newest post overall), with its title,
-  date and category but no tags or description, then the PDF viewer.
+  index; the right column holds one featured note and stays in view (sticky)
+  while the list scrolls. Below 64rem it collapses to one column: title,
+  intro, featured note, categories.
+  The featured note is the post with `featured: true` in its front matter,
+  shown with its title, date and category but no tags or description, then
+  the PDF viewer. To feature another note, move that line to its post.
 {% endcomment %}
 <div class="home-layout">
   <header class="home-head">
@@ -24,8 +24,7 @@ wide: true
 
   <div class="home-intro">
     {% include archive-intro.html %}
-    {% comment %} Illustration hidden for now (Dec 2026): the dissertation in
-    the right column contains it. Remove this comment wrapper to restore. {% endcomment %}
+    {% comment %} Illustration hidden for now (Dec 2026). Remove this comment wrapper to restore. {% endcomment %}
     {% comment %}
     <figure class="archive-illustration">
       <img src="{{ "/assets/images/022.jpg" | relative_url }}" alt="Hand-drawn illustration of a cyclic universe surrounded by notes on quantum field theory, string theory, conformal field theory, matrix models, and supergravity.">
@@ -34,12 +33,12 @@ wide: true
     {% endcomment %}
   </div>
 
-  {% assign latest = site.categories.dissertation | first %}
-  {% if latest %}
-  <aside class="home-aside latest-notes" aria-label="Master's dissertation">
+  {% assign featured = site.posts | where: "featured", true | first %}
+  {% if featured %}
+  <aside class="home-aside featured-note" aria-label="Featured note">
     <article class="post pdf-post">
-      {% include post-meta.html post=latest hide_tags=true %}
-      {% if latest.pdf %}{% include pdf-viewer.html post=latest %}{% endif %}
+      {% include post-meta.html post=featured hide_tags=true %}
+      {% if featured.pdf %}{% include pdf-viewer.html post=featured %}{% endif %}
     </article>
   </aside>
   {% endif %}

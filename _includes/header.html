@@ -1,6 +1,11 @@
 <header class="site-header">
   <div class="wrap">
     <a class="site-title" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+    {% unless page.search_page %}
+    <form class="site-search" action="{{ "/search/" | relative_url }}" method="get" role="search">
+      <input type="search" name="q" placeholder="Search notes" aria-label="Search notes" autocomplete="off">
+    </form>
+    {% endunless %}
     <nav class="site-nav">
       <a href="{{ "/" | relative_url }}">Home</a>
       <a href="{{ "/tags/" | relative_url }}">Tags</a>

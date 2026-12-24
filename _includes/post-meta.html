@@ -5,8 +5,8 @@
   _plugins/category_pages.rb) and the link points at that category's own
   browse page — the subcategory link deep-links to its section there.
 
-  Pass `post=` to render another post's header (the homepage's "Latest notes"
-  does): the title then becomes an h2 linking to that post. Pass
+  Pass `post=` to render another post's header (the homepage's featured
+  note does): the title then becomes an h2 linking to that post. Pass
   `hide_tags=true` to leave out the tag list.
 {% endcomment %}
 {% if include.post %}{% assign meta_post = include.post %}{% else %}{% assign meta_post = page %}{% endif %}

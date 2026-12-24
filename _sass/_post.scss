@@ -41,9 +41,19 @@
 .pdf-viewer iframe {
   display: block;
   width: 100%;
-  height: 80vh;
+  height: 92vh;
   min-height: 500px;
   border: 0;
+}
+
+/* On a note's own page the viewer is wider than the text column, centred on
+   it. (The homepage's viewer fills its own grid column instead.) */
+@media (min-width: 48rem) {
+  main > .pdf-post > .pdf-viewer {
+    --viewer-width: min(68rem, 100vw - 4rem);
+    width: var(--viewer-width);
+    margin-left: calc((100% - var(--viewer-width)) / 2);
+  }
 }
 
 .page article h1 {

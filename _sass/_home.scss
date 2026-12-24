@@ -265,12 +265,12 @@
 }
 
 /* Homepage two-column layout (index.html). The main page width is
-   --content-width; the homepage widens to fit a sticky "Latest notes"
+   --content-width; the homepage widens to fit a sticky featured-note
    column beside the intro and notes list (header and footer widen with it,
    via `wide: true` in front matter), and collapses to one column on
    narrower screens. */
 .page-wide .wrap {
-  max-width: 80rem;
+  max-width: 92rem;
 }
 
 .home-layout {
@@ -306,7 +306,7 @@
   color: var(--color-text-muted);
 }
 
-.latest-notes .post-header h2 {
+.featured-note .post-header h2 {
   margin: 0 0 0.25rem;
   font-size: 1.4rem;
 
@@ -319,27 +319,27 @@
   }
 }
 
-.latest-notes .post-meta {
+.featured-note .post-meta {
   margin-bottom: 0.5rem;
   color: var(--color-text-muted);
   font-size: 0.9rem;
 }
 
-.latest-notes .post-tags {
+.featured-note .post-tags {
   margin-bottom: 0.75rem;
 }
 
-.latest-notes .post-content {
+.featured-note .post-content {
   font-size: 0.95rem;
 }
 
-.latest-notes .pdf-viewer {
+.featured-note .pdf-viewer {
   margin-top: 1rem;
 }
 
 @media (min-width: 64rem) {
   .home-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     grid-template-rows: auto auto 1fr;
     grid-template-areas:
       "head  aside"
@@ -353,10 +353,10 @@
      after the title, tags and description. */
   .home-aside {
     position: sticky;
-    top: 1.5rem;
+    top: 0.75rem;
     align-self: start;
     margin-top: 0;
-    height: calc(100vh - 3rem);
+    height: calc(100vh - 1.5rem);
     display: flex;
     flex-direction: column;
 
